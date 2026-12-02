@@ -127,7 +127,7 @@ const paths = operationsToPaths(apiOperations);
 const openapi = createOpenApiDocument({
   title: "CC98 API",
   description: "根据 CC98 前端调用与真实接口响应维护的公共 API 契约。",
-  servers: [{ url: "https://api-v2.cc98.org", description: "CC98 正式 API" }],
+  servers: [{ url: "https://api.cc98.org", description: "CC98 正式 API" }],
   security: [{ bearerAuth: [] }],
   operations: apiOperations,
 });

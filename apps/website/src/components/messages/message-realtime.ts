@@ -6,6 +6,7 @@ import {
 } from "@microsoft/signalr";
 import type { QueryClient } from "@tanstack/vue-query";
 import { ensureValidAccessToken } from "../../lib/auth";
+import { API_BASE_URL } from "../../lib/http";
 import { createLogger } from "../../lib/logger";
 import { queryKeys } from "../../api/queries";
 
@@ -53,7 +54,7 @@ export class MessageRealtimeService {
     const connection =
       this.connection ??
       new HubConnectionBuilder()
-        .withUrl("https://api-v2.cc98.org/signalr/notification", {
+        .withUrl(`${API_BASE_URL}/signalr/notification`, {
           accessTokenFactory: async () => (await ensureValidAccessToken()) ?? "",
         })
         .withAutomaticReconnect([0, 2000, 10_000, 30_000])

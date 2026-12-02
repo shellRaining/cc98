@@ -96,7 +96,7 @@ function buildUrl(operation) {
       }
     }
   }
-  const url = new URL(resolvedPath, "https://api-v2.cc98.org");
+  const url = new URL(resolvedPath, "https://api.cc98.org");
   for (const [name, value] of query) url.searchParams.append(name, value);
   return url;
 }
@@ -183,10 +183,7 @@ try {
   }
 
   if (mode === "authenticated") {
-    const preflight = await requestWithCurl(
-      new URL("/me", "https://api-v2.cc98.org"),
-      authHeaderPath,
-    );
+    const preflight = await requestWithCurl(new URL("/me", "https://api.cc98.org"), authHeaderPath);
     if (preflight.status === 401) {
       throw new Error("登录 token 已失效，未执行探测，也不会覆盖现有报告");
     }
