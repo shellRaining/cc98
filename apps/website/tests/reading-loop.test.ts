@@ -131,7 +131,7 @@ describe("api-error", () => {
     expect(normalizeApiError(fetchError).kind).toBe("forbidden");
 
     const networkError = new FetchError(
-      '[GET] "https://api-v2.cc98.org/config/index": Failed to fetch',
+      '[GET] "https://api.cc98.org/config/index": Failed to fetch',
     );
     expect(normalizeApiError(networkError)).toMatchObject({
       kind: "unknown",

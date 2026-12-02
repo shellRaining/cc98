@@ -15,7 +15,7 @@
   },
   "servers": [
     {
-      "url": "https://api-v2.cc98.org",
+      "url": "https://api.cc98.org",
       "description": "CC98 正式 API"
     }
   ],

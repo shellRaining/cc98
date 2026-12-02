@@ -39,7 +39,7 @@ vp run @cc98/api#build
 ```ts
 import { boardSchema, type Board } from "@cc98/api";
 
-const response = await fetch("https://api-v2.cc98.org/board/1");
+const response = await fetch("https://api.cc98.org/board/1");
 if (!response.ok) {
   throw new Error(`CC98 API 返回 ${response.status}`);
 }
@@ -85,7 +85,7 @@ console.log(openapi.info.version);
 
 ```bash
 curl --fail --silent --show-error \
-  "https://api-v2.cc98.org/config/global"
+  "https://api.cc98.org/config/global"
 ```
 
 需要登录的接口使用 Bearer token。示例中的 token 只是占位符，不要把真实 token 写入脚本、日志或仓库：
@@ -93,7 +93,7 @@ curl --fail --silent --show-error \
 ```bash
 curl --fail --silent --show-error \
   -H "Authorization: Bearer <access-token>" \
-  "https://api-v2.cc98.org/me"
+  "https://api.cc98.org/me"
 ```
 
 OpenID 的 `POST /connect/token` 使用 `application/x-www-form-urlencoded`。账号、密码、client secret、access token 和 refresh token 都属于敏感数据，只能从本地安全存储或运行环境注入。

@@ -2,7 +2,7 @@ import { ofetch, type FetchOptions, type $Fetch } from "ofetch";
 import { createLogger } from "./logger";
 import { ensureValidAccessToken, clearAuth } from "./auth";
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://api-v2.cc98.org";
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://api.cc98.org";
 const httpLogger = createLogger("http");
 
 function describeRequest(request: RequestInfo | URL): string {
@@ -12,7 +12,7 @@ function describeRequest(request: RequestInfo | URL): string {
 }
 
 const apiFetch: $Fetch = ofetch.create({
-  baseURL: BASE_URL,
+  baseURL: API_BASE_URL,
   retry: 1,
   retryStatusCodes: [408, 429, 500, 502, 503, 504],
   async onRequest({ options }) {
